@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penguin ML Studio — Antarctic Morphometric Analytics</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <canvas id="winter-snow-canvas" class="winter-snow-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Skip to workspace content</a>
+
+  <section id="specimen-chamber" class="specimen-chamber" aria-label="The Living Specimen — Morphometric Introduction">
+    <canvas id="specimen-snow-canvas" class="specimen-snow-canvas" aria-hidden="true"></canvas>
+    <div id="specimen-mount" class="specimen-mount"></div>
+  </section>
+
+  <div class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="#152e4d" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M16 7c3 0 5 2.5 5 6 0 4 2 8 1 11.5-.8 2.5-3 3.5-6 3.5s-5.2-1-6-3.5C9 21 11 17 11 13c0-3.5 2-6 5-6z" fill="#e2edf8"/>
+        <path d="M18.5 11.5l5 1.2-5 1.2z" fill="#f59e0b"/>
+      </svg>
+      <strong style="font-family:var(--font-display);font-size:0.95rem;">Penguin ML Studio</strong>
+    </div>
+    <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="nav-rail">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      Menu
+    </button>
+  </div>
+
+  <div id="rail-backdrop" class="rail-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="nav-rail" class="nav-rail" aria-label="Primary Studio Navigation">
+      <canvas id="rail-snow-canvas" class="rail-snow-canvas" aria-hidden="true"></canvas>
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32">
+            <path d="M15.5 4.5c3.2 0 5.4 2.4 5.4 6 0 1.4-.3 2.5.4 3.8 1.5 2.8 1.8 6.8.7 10.2-.9 2.7-3.2 4-6.5 4s-5.6-1.3-6.5-4c-1.1-3.4-.8-7.4.7-10.2.7-1.3.4-2.4.4-3.8 0-3.6 2.2-6 5.4-6z" fill="#e2edf8"/>
+            <path d="M15.5 11.5c2 0 3.3 2.5 3.3 6.8 0 4.2-1.3 6.7-3.3 6.7s-3.3-2.5-3.3-6.7c0-4.3 1.3-6.8 3.3-6.8z" fill="#0b192c" opacity="0.16"/>
+            <path d="M19.5 9.2l5.8 1.5-5.8 1.5z" fill="#f59e0b"/>
+            <circle cx="17.5" cy="9.2" r="1.1" fill="#0b192c"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Penguin ML Studio</div>
+          <div class="brand-sub">Palmer Research Lab</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workbench Modules</div>
+      <nav aria-label="Studio Sections">
+        <ul class="nav-list">
+          <li>
+            <button class="nav-btn is-active" type="button" data-route="overview" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Overview</span>
+              <span class="nav-step-tag">01</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" type="button" data-route="explorer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+              </svg>
+              <span>Dataset Explorer</span>
+              <span class="nav-step-tag">02</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" type="button" data-route="preprocessing">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="4 7 9 7 12 12 15 17 20 17"/>
+                <polyline points="4 17 9 17 12 12 15 7 20 7"/>
+              </svg>
+              <span>Preprocessing</span>
+              <span class="nav-step-tag">03</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" type="button" data-route="prediction">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+              <span>Prediction Studio</span>
+              <span class="nav-step-tag">04</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" type="button" data-route="performance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="M7 15l4-4 4 3 5-7"/>
+              </svg>
+              <span>Model Performance</span>
+              <span class="nav-step-tag">05</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="dataset-card">
+          <div class="dataset-card-label">Active Dataset Source</div>
+          <div id="rail-dataset-name" class="dataset-card-name">penguins(2) (1).csv</div>
+          <div id="rail-dataset-meta" class="rail-meta" style="margin-top:4px;">344 observations · 7 columns</div>
+          <input id="csv-upload-input" type="file" accept=".csv" class="sr-only" />
+          <div class="dataset-card-actions">
+            <button id="upload-csv-btn" class="rail-action-btn" type="button">Load CSV</button>
+            <button id="reset-csv-btn" class="rail-action-btn" type="button">Reset Default</button>
+          </div>
+          <div id="upload-feedback" class="rail-meta" style="margin-top:6px;" aria-live="polite"></div>
+        </div>
+        <button id="revisit-specimen-btn" class="rail-specimen-link" type="button">← Return to Living Specimen</button>
+        <div class="rail-meta">
+          Offline-first FastAPI + scikit-learn Pipeline. Zero runtime CDN calls.
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="workspace-header">
+        <div class="crumb-group">
+          <span id="header-kicker" class="section-kicker">01 · OVERVIEW</span>
+          <span id="header-subtitle" class="header-subtitle">Palmer Archipelago Body Mass Estimation · Linear Regression</span>
+        </div>
+        <div class="header-status">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="header-model-pill">FastAPI · Leakage-Free Pipeline</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main-content" class="workspace-body" tabindex="-1">
+        <div id="view-root" class="view-panel"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
